@@ -25,6 +25,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/dashboard/rooms', [DashboardController::class, 'rooms']);
     Route::get('/ruangan', [RuanganController::class, 'index']);
     Route::get('/devices', [DeviceController::class, 'index']);
+    
     Route::get('/jadwal-listrik', [JadwalListrikController::class, 'index']);
     Route::get('/users', [UserController::class, 'index'])->middleware('admin');
 
@@ -44,11 +45,14 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::patch('/devices/{device}', [DeviceController::class, 'update']);
         Route::delete('/devices/{device}', [DeviceController::class, 'destroy']);
 
-        Route::post('/devices/toggle', [DeviceControlController::class, 'toggle']);
-
         Route::post('/jadwal-listrik', [JadwalListrikController::class, 'store']);
         Route::put('/jadwal-listrik/{jadwal}', [JadwalListrikController::class, 'update']);
         Route::patch('/jadwal-listrik/{jadwal}', [JadwalListrikController::class, 'update']);
         Route::delete('/jadwal-listrik/{jadwal}', [JadwalListrikController::class, 'destroy']);
     });
 });
+
+Route::get('/devices/{device}/status', [DeviceControlController::class, 'status']);
+    Route::post('/devices/{device}/on', [DeviceControlController::class, 'on']);
+    Route::post('/devices/{device}/off', [DeviceControlController::class, 'off']);
+    Route::post('/devices/toggle', [DeviceControlController::class, 'toggle']);
